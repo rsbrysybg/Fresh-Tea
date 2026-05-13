@@ -1,0 +1,57 @@
+<view class="page">
+  <swiper class="hero" autoplay interval="3500" circular indicator-dots indicator-color="rgba(255,255,255,0.55)" indicator-active-color="#ffffff">
+    <block wx:for="{{swipers}}" wx:key="id">
+      <swiper-item>
+        <view class="hero-item">
+          <image class="hero-img" mode="aspectFill" src="{{item.image}}" />
+          <view class="hero-mask"></view>
+          <view class="hero-title">{{item.title}}</view>
+        </view>
+      </swiper-item>
+    </block>
+  </swiper>
+
+  <view class="grid">
+    <view class="card" bindtap="goCoupon">
+      <view class="row">
+        <view>
+          <view class="title">优惠券</view>
+          <view class="desc">{{couponHint}}</view>
+        </view>
+        <view class="btn-ghost">去领券</view>
+      </view>
+    </view>
+
+    <view class="card" bindtap="goDrinks">
+      <view class="row">
+        <view>
+          <view class="title">会员积分</view>
+          <view class="desc">{{user.memberLevel}} · {{user.points}} 积分</view>
+        </view>
+        <view class="btn-primary">去点单</view>
+      </view>
+    </view>
+  </view>
+
+  <view class="card chart-card">
+    <view class="chart-head">
+      <view>
+        <view class="title">销售占比</view>
+        <view class="desc">各类饮品月销量占比</view>
+      </view>
+    </view>
+
+    <view class="chart-wrap">
+      <canvas canvas-id="salesPie" class="pie"></canvas>
+      <view class="legend">
+        <block wx:for="{{pieData}}" wx:key="name">
+          <view class="legend-item">
+            <view class="dot" style="background: {{colors[index % colors.length]}};"></view>
+            <view class="legend-name">{{item.name}}</view>
+            <view class="legend-val text-muted">{{item.value}}</view>
+          </view>
+        </block>
+      </view>
+    </view>
+  </view>
+</view>

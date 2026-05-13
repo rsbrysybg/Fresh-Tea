@@ -1,0 +1,56 @@
+<view class="page">
+  <view class="card head">
+    <view class="title">今日数据</view>
+    <view class="desc text-muted">{{stats.day}}</view>
+
+    <view class="kpis">
+      <view class="kpi">
+        <view class="kpi-val">¥{{stats.revenue}}</view>
+        <view class="kpi-key text-muted">营业额</view>
+      </view>
+      <view class="kpi">
+        <view class="kpi-val">{{stats.orderCount}}</view>
+        <view class="kpi-key text-muted">订单数</view>
+      </view>
+    </view>
+
+    <view class="actions">
+      <button class="btn-primary" bindtap="goDrinkCrud">新品发布/管理</button>
+      <button class="btn-ghost" bindtap="refresh">刷新</button>
+    </view>
+  </view>
+
+  <view class="section">
+    <view class="section-title">今日订单</view>
+
+    <view class="list">
+      <block wx:if="{{orders.length === 0}}">
+        <view class="empty text-muted">今天还没有订单</view>
+      </block>
+
+      <block wx:for="{{orders}}" wx:key="id">
+        <view class="card order">
+          <view class="row">
+            <view class="status {{item.status === '已完成' ? 'done' : ''}}">{{item.status}}</view>
+            <view class="text-muted">¥{{item.realPrice}}</view>
+          </view>
+          <view class="text-muted time">{{item.timeText}}</view>
+
+          <view class="items">
+            <block wx:for="{{item.items}}" wx:key="key" wx:for-item="it">
+              <view class="item-row">
+                <view class="item-name">{{it.name}} <text class="text-muted" wx:if="{{it.toppingsText}}">（{{it.toppingsText}}）</text></view>
+                <view class="text-muted">x{{it.quantity}}</view>
+              </view>
+            </block>
+          </view>
+
+          <view class="ops">
+            <button class="btn-ghost" size="mini" bindtap="markMaking" data-id="{{item.id}}">制作中</button>
+            <button class="btn-primary" size="mini" bindtap="markDone" data-id="{{item.id}}">已完成</button>
+          </view>
+        </view>
+      </block>
+    </view>
+  </view>
+</view>

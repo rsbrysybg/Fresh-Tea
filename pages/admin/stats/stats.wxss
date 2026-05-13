@@ -1,0 +1,118 @@
+.page {
+  padding: 24rpx;
+}
+
+.head {
+  padding: 26rpx;
+}
+
+.title {
+  font-size: 40rpx;
+  font-weight: 900;
+}
+
+.desc {
+  margin-top: 8rpx;
+  font-size: 24rpx;
+}
+
+.kpis {
+  margin-top: 18rpx;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 14rpx;
+}
+
+.kpi {
+  border-radius: 18rpx;
+  background: rgba(25, 190, 107, 0.08);
+  padding: 18rpx;
+}
+
+.kpi-val {
+  font-size: 40rpx;
+  font-weight: 900;
+  color: #19be6b;
+}
+
+.kpi-key {
+  margin-top: 8rpx;
+  font-size: 24rpx;
+}
+
+.actions {
+  margin-top: 18rpx;
+  display: flex;
+  gap: 14rpx;
+  flex-wrap: wrap;
+}
+
+.section {
+  margin-top: 18rpx;
+}
+
+.section-title {
+  font-size: 30rpx;
+  font-weight: 800;
+  margin: 10rpx 6rpx 14rpx;
+}
+
+.list {
+  display: flex;
+  flex-direction: column;
+  gap: 16rpx;
+}
+
+.empty {
+  padding: 40rpx 10rpx;
+  text-align: center;
+}
+
+.order {
+  padding: 22rpx;
+}
+
+.row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.status {
+  font-weight: 900;
+  color: #ff6b6b;
+}
+
+.status.done {
+  color: #19be6b;
+}
+
+.time {
+  margin-top: 8rpx;
+  font-size: 24rpx;
+}
+
+.items {
+  margin-top: 14rpx;
+  display: flex;
+  flex-direction: column;
+  gap: 10rpx;
+}
+
+.item-row {
+  display: flex;
+  justify-content: space-between;
+  gap: 12rpx;
+}
+
+.item-name {
+  flex: 1;
+  font-size: 26rpx;
+}
+
+.ops {
+  margin-top: 14rpx;
+  display: flex;
+  gap: 12rpx;
+  justify-content: flex-end;
+}

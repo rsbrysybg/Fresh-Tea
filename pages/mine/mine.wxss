@@ -1,0 +1,118 @@
+.page {
+  padding: 24rpx;
+}
+
+.profile {
+  padding: 26rpx;
+}
+
+.top {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+}
+
+.name {
+  font-size: 38rpx;
+  font-weight: 800;
+}
+
+.meta {
+  margin-top: 10rpx;
+}
+
+.tags {
+  display: flex;
+  gap: 12rpx;
+}
+
+.tag {
+  padding: 10rpx 14rpx;
+  border-radius: 999rpx;
+  background: rgba(25, 190, 107, 0.1);
+  color: #19be6b;
+  font-size: 24rpx;
+}
+
+.actions {
+  margin-top: 20rpx;
+  display: flex;
+  gap: 14rpx;
+  flex-wrap: wrap;
+}
+
+.section {
+  margin-top: 18rpx;
+}
+
+.section-title {
+  font-size: 30rpx;
+  font-weight: 700;
+  margin: 10rpx 6rpx 14rpx;
+}
+
+.list {
+  display: flex;
+  flex-direction: column;
+  gap: 16rpx;
+}
+
+.empty {
+  padding: 40rpx 10rpx;
+  text-align: center;
+}
+
+.order {
+  padding: 22rpx;
+}
+
+.order-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.status {
+  color: #19be6b;
+  font-weight: 800;
+}
+
+.time {
+  font-size: 24rpx;
+}
+
+.items {
+  margin-top: 16rpx;
+  display: flex;
+  flex-direction: column;
+  gap: 10rpx;
+}
+
+.item-row {
+  display: flex;
+  justify-content: space-between;
+  gap: 12rpx;
+}
+
+.item-name {
+  flex: 1;
+  font-size: 26rpx;
+}
+
+.item-qty {
+  width: 80rpx;
+  text-align: right;
+  font-size: 26rpx;
+}
+
+.order-foot {
+  margin-top: 14rpx;
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+}
+
+.price {
+  font-size: 30rpx;
+  font-weight: 800;
+}

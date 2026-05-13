@@ -1,0 +1,80 @@
+<view class="page">
+  <view class="card head">
+    <view class="title">新品发布 / 饮品管理</view>
+    <view class="desc text-muted">支持图片选择（本地保存）与基础字段维护</view>
+
+    <view class="actions">
+      <button class="btn-primary" bindtap="startCreate">新增饮品</button>
+      <button class="btn-ghost" bindtap="goStats">返回看板</button>
+    </view>
+  </view>
+
+  <view class="card form" wx:if="{{formVisible}}">
+    <view class="form-title">{{editingId ? '编辑饮品' : '新增饮品'}}</view>
+
+    <view class="field">
+      <view class="label">名称</view>
+      <input class="input" placeholder="如：芝士乌龙" value="{{form.name}}" bindinput="onInput" data-key="name" />
+    </view>
+
+    <view class="field">
+      <view class="label">价格</view>
+      <input class="input" type="number" placeholder="如：18" value="{{form.price}}" bindinput="onInput" data-key="price" />
+    </view>
+
+    <view class="field">
+      <view class="label">月销量</view>
+      <input class="input" type="number" placeholder="如：500" value="{{form.monthlySales}}" bindinput="onInput" data-key="monthlySales" />
+    </view>
+
+    <view class="field">
+      <view class="label">分类</view>
+      <picker mode="selector" range="{{categories}}" range-key="name" value="{{formCatIndex}}" bindchange="onCatPick">
+        <view class="picker">{{categories[formCatIndex].name}}</view>
+      </picker>
+    </view>
+
+    <view class="field">
+      <view class="label">图片</view>
+      <view class="img-row">
+        <image class="preview" mode="aspectFill" src="{{form.imageUrl || form.image}}" />
+        <view class="img-actions">
+          <button class="btn-ghost" size="mini" bindtap="chooseImage">选择图片</button>
+          <button class="btn-ghost" size="mini" bindtap="setDemoImage">用示例图</button>
+        </view>
+      </view>
+    </view>
+
+    <view class="field">
+      <view class="label">小料（逗号分隔：名称:价格）</view>
+      <input class="input" placeholder="珍珠:2,椰果:2" value="{{form.toppingsRaw}}" bindinput="onInput" data-key="toppingsRaw" />
+    </view>
+
+    <view class="form-ops">
+      <button class="btn-primary" bindtap="save">保存</button>
+      <button class="btn-ghost" bindtap="cancel">取消</button>
+    </view>
+  </view>
+
+  <view class="section">
+    <view class="section-title">饮品列表</view>
+    <view class="list">
+      <block wx:for="{{drinks}}" wx:key="id">
+        <view class="card item">
+          <image class="img" mode="aspectFill" src="{{item.imageUrl || item.image}}" />
+          <view class="info">
+            <view class="row">
+              <view class="name">{{item.name}}</view>
+              <view class="price">¥{{item.price}}</view>
+            </view>
+            <view class="meta text-muted">{{item.categoryName}} · 月售 {{item.monthlySales}}</view>
+            <view class="ops">
+              <button class="btn-ghost" size="mini" bindtap="startEdit" data-id="{{item.id}}">编辑</button>
+              <button class="btn-ghost" size="mini" bindtap="remove" data-id="{{item.id}}">删除</button>
+            </view>
+          </view>
+        </view>
+      </block>
+    </view>
+  </view>
+</view>
